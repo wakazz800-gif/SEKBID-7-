@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi dengan Sound Effect - Sekbid 7 TIK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent1: #e74c3c;
+            --accent2: #2ecc71;
+            --accent3: #9b59b6;
+            --accent4: #f39c12;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .presentation-container {
+            width: 95%;
+            max-width: 1300px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: titleGlow 3s infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+            to { text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.5); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .sound-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow-y: auto;
+            background: white;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+        
+        .slide-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide-title {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent4));
+        }
+        
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .team-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            text-align: center;
+            width: 250px;
+            transition: all 0.4s ease;
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4));
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-role {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4));
+        }
+        
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .program-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .program-title i {
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .program-detail {
+            margin-bottom: 15px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .program-detail h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .program-detail h3 i {
+            margin-right: 8px;
+        }
+        
+        .program-detail ul {
+            padding-left: 25px;
+        }
+        
+        .program-detail li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+        }
+        
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 10px;
+        }
+        
+        .timeline-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-value {
+            font-weight: bold;
+            color: var(--secondary);
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .nav-btn i {
+            margin: 0 8px;
+        }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #bdc3c7;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .indicator.active {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .indicator::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active::after {
+            border-color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #e9ecef;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .welcome-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .welcome-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .conclusion-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .conclusion-icon {
+            font-size: 5rem;
+            color: var(--accent2);
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .conclusion-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+        
+        .floating-element:nth-child(2) {
+            background: var(--accent1);
+            width: 40px;
+            height: 40px;
+            animation-duration: 20s;
+            top: 20%;
+            left: 80%;
+        }
+        
+        .floating-element:nth-child(3) {
+            background: var(--accent2);
+            width: 25px;
+            height: 25px;
+            animation-duration: 25s;
+            top: 60%;
+            left: 10%;
+        }
+        
+        .floating-element:nth-child(4) {
+            background: var(--accent3);
+            width: 35px;
+            height: 35px;
+            animation-duration: 18s;
+            top: 80%;
+            left: 70%;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+        
+        .sound-status {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .presentation-container {
+                width: 98%;
+                height: 95vh;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .program-card {
+                padding: 20px;
+            }
+            
+            .team-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timeline {
+                flex-direction: column;
+            }
+            
+            .timeline-item {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <div class="header">
+            <h1>Program Kerja Sekbid 7 TIK</h1>
+            <p class="subtitle">Bidang Teknologi Informasi dan Komunikasi</p>
+            <button class="sound-control" id="soundToggle">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <div class="sound-status" id="soundStatus">Sound: ON</div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="slides-container">
+            <!-- Slide 1: Welcome -->
+            <div class="slide active" id="slide-1">
+                <div class="slide-content">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h2 class="slide-title">Selamat Datang</h2>
+                        <p class="welcome-text">
+                            Presentasi ini akan menjelaskan Program Kerja Bidang Teknologi Informasi dan Komunikasi (TIK) OSIS. 
+                            Kami memiliki berbagai kegiatan yang dirancang untuk meningkatkan kemampuan teknologi siswa, 
+                            menumbuhkan kreativitas dalam multimedia, serta mengembangkan minat dan bakat di bidang desain grafis dan e-sport.
+                        </p>
+                        <p class="welcome-text">
+                            🔊 <strong>Sound Effect Aktif</strong> - Dengarkan efek suara saat berpindah slide!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Tim -->
+            <div class="slide" id="slide-2">
+                <div class="slide-content">
+                    <h2 class="slide-title">Struktur Tim Sekbid 7 TIK</h2>
+                    <div class="slide-body">
+                        <div class="team-section">
+                            <div class="team-card">
+                                <div class="team-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="team-role">KORDINATOR</div>
+                                <div class="team-name">MUH FIKRAH DARMANSYAH</div>
+                                <p>Penanggung jawab seluruh program kerja Sekbid 7 TIK</p>
+                            </div>
+                            
+                            <div class="team-card">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="team-role">ANGGOTA 1</div>
+                                <div class="team-name">MUH ADHA</div>
+                                <p>Bertanggung jawab pada divisi teknis dan implementasi</p>
+                            </div>
+                            
+                            <div class="team-card">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="team-role">ANGGOTA 2</div>
+                                <div class="team-name">SHERIL MUTIARA PUTRI</div>
+                                <p>Bertanggung jawab pada desain dan kreativitas</p>
+                            </div>
+                            
+                            <div class="team-card">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="team-role">ANGGOTA 3</div>
+                                <div class="team-name">FATIMATUL ZAHRA</div>
+                                <p>Bertanggung jawab pada dokumentasi dan pelaporan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Program 1 -->
+            <div class="slide" id="slide-3">
+                <div class="slide-content">
+                    <h2 class="slide-title">Program Kerja 1</h2>
+                    <div class="slide-body">
+                        <div class="program-card">
+                            <h3 class="program-title"><i class="fas fa-desktop"></i> Pelatihan Dasar Komputer, Internet, dan AI</h3>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-bullseye"></i> Tujuan</h3>
+                                <p>Meningkatkan kemampuan siswa dalam menggunakan komputer dan internet secara bijak serta memanfaatkan teknologi AI.</p>
+                            </div>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-tasks"></i> Uraian Kegiatan</h3>
+                                <ul>
+                                    <li>Pelatihan Word, PowerPoint, dan Google Workspace</li>
+                                    <li>Pengenalan praktik penggunaan AI (ChatGPT, Copilot, Canva AI)</li>
+                                    <li>Workshop keamanan digital dan etika berinternet</li>
+                                    <li>Praktik pembuatan presentasi dan dokumen profesional</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Waktu Pelaksanaan</div>
+                                    <div class="timeline-value">Akan Ditentukan</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Penanggung Jawab</div>
+                                    <div class="timeline-value">Sekbid 7 TIK & Guru Pembina TIK</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Program 2 -->
+            <div class="slide" id="slide-4">
+                <div class="slide-content">
+                    <h2 class="slide-title">Program Kerja 2</h2>
+                    <div class="slide-body">
+                        <div class="program-card">
+                            <h3 class="program-title"><i class="fas fa-video"></i> Lomba Video Dokumenter Kekeluargaan & Religi</h3>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-bullseye"></i> Tujuan</h3>
+                                <p>Menumbuhkan kreativitas siswa dalam multimedia serta menanamkan nilai kekeluargaan dan kaagamaan.</p>
+                            </div>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-tasks"></i> Uraian Kegiatan</h3>
+                                <ul>
+                                    <li>Sosialisasi lomba kepada siswa</li>
+                                    <li>Workshop teknik pembuatan video dokumenter</li>
+                                    <li>Pembuatan video dokumenter bertema kekeluargaan dan religi</li>
+                                    <li>Penilaian karya oleh juri</li>
+                                    <li>Pengumuman dan pemberian penghargaan</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Waktu Pelaksanaan</div>
+                                    <div class="timeline-value">Bulan Ramadan</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Penanggung Jawab</div>
+                                    <div class="timeline-value">Sekbid 7 TIK & Pembina OSIS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Program 3 -->
+            <div class="slide" id="slide-5">
+                <div class="slide-content">
+                    <h2 class="slide-title">Program Kerja 3</h2>
+                    <div class="slide-body">
+                        <div class="program-card">
+                            <h3 class="program-title"><i class="fas fa-palette"></i> Lomba Desain Poster & Game Online (Porseni)</h3>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-bullseye"></i> Tujuan</h3>
+                                <p>Menyalurkan minat dan bakat siswa dalam desain grafis dan e-sport.</p>
+                            </div>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-tasks"></i> Uraian Kegiatan</h3>
+                                <ul>
+                                    <li>Menentukan cabang lomba: Desain Poster dan Game Online</li>
+                                    <li>Sosialisasi teknis lomba dan tema</li>
+                                    <li>Pendaftaran peserta dan pembagian kelompok</li>
+                                    <li>Pelaksanaan lomba dalam Porseni</li>
+                                    <li>Penilaian dan penentuan pemenang</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Waktu Pelaksanaan</div>
+                                    <div class="timeline-value">Porseni</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Penanggung Jawab</div>
+                                    <div class="timeline-value">Sekbid 7 TIK & Panitia Porseni</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Program 4 -->
+            <div class="slide" id="slide-6">
+                <div class="slide-content">
+                    <h2 class="slide-title">Program Kerja 4</h2>
+                    <div class="slide-body">
+                        <div class="program-card">
+                            <h3 class="program-title"><i class="fas fa-hashtag"></i> Template Media Sosial OSIS</h3>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-bullseye"></i> Tujuan</h3>
+                                <p>Membuat tampilan media sosial OSIS yang seragam, menarik, dan profesional.</p>
+                            </div>
+                            
+                            <div class="program-detail">
+                                <h3><i class="fas fa-tasks"></i> Uraian Kegiatan</h3>
+                                <ul>
+                                    <li>Mendesain template foto dan video untuk OSIS</li>
+                                    <li>Menggunakan aplikasi desain (Canva, CapCut, Adobe)</li>
+                                    <li>Membuat variasi gaya desain sesuai kebutuhan</li>
+                                    <li>Mengatur folder penyimpanan template yang terorganisir</li>
+                                    <li>Sosialisasi penggunaan template kepada pengurus OSIS</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Waktu Pelaksanaan</div>
+                                    <div class="timeline-value">Sepanjang Tahun</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-label">Penanggung Jawab</div>
+                                    <div class="timeline-value">Sekbid 7 TIK & Tim Dokumentasi OSIS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Conclusion -->
+            <div class="slide" id="slide-7">
+                <div class="slide-content">
+                    <div class="conclusion-content">
+                        <div class="conclusion-icon">
+                            <i class="fas fa-flag-checkered"></i>
+                        </div>
+                        <h2 class="slide-title">Kesimpulan</h2>
+                        <p class="conclusion-text">
+                            Program kerja Sekbid 7 TIK dirancang untuk meningkatkan literasi teknologi siswa, 
+                            mengembangkan kreativitas dalam bidang multimedia, dan menyalurkan minat serta bakat 
+                            di bidang desain grafis dan e-sport.
+                        </p>
+                        <p class="conclusion-text">
+                            Dengan pelaksanaan program-program ini, diharapkan siswa dapat memanfaatkan teknologi 
+                            secara bijak dan produktif, serta berkontribusi dalam meningkatkan kualitas kegiatan OSIS.
+                        </p>
+                        <p class="conclusion-text">
+                            <strong>Terima kasih atas perhatiannya.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" disabled>
+                <i class="fas fa-arrow-left"></i> Sebelumnya
+            </button>
+            
+            <div class="slide-indicators">
+                <div class="indicator active" data-slide="1"></div>
+                <div class="indicator" data-slide="2"></div>
+                <div class="indicator" data-slide="3"></div>
+                <div class="indicator" data-slide="4"></div>
+                <div class="indicator" data-slide="5"></div>
+                <div class="indicator" data-slide="6"></div>
+                <div class="indicator" data-slide="7"></div>
+            </div>
+            
+            <button class="nav-btn" id="next-btn">
+                Selanjutnya <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="slideSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="clickSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/247/247-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progress = document.getElementById('progress');
+            const soundToggle = document.getElementById('soundToggle');
+            const soundStatus = document.getElementById('soundStatus');
+            const slideSound = document.getElementById('slideSound');
+            const clickSound = document.getElementById('clickSound');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            let soundEnabled = true;
+            
+            // Sound control
+            soundToggle.addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) {
+                    soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    soundStatus.textContent = 'Sound: ON';
+                    soundStatus.style.background = 'rgba(46, 204, 113, 0.3)';
+                } else {
+                    soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    soundStatus.textContent = 'Sound: OFF';
+                    soundStatus.style.background = 'rgba(231, 76, 60, 0.3)';
+                }
+                playSound(clickSound);
+            });
+            
+            // Play sound function
+            function playSound(audioElement) {
+                if (soundEnabled) {
+                    audioElement.currentTime = 0;
+                    audioElement.play().catch(e => console.log('Audio play failed:', e));
+                }
+            }
+            
+            // Update progress bar
+            function updateProgress() {
+                const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+                progress.style.width = `${progressPercent}%`;
+            }
+            
+            // Show slide
+            function showSlide(index) {
+                // Play slide transition sound
+                playSound(slideSound);
+                
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active', 'prev');
+                });
+                
+                // Show current slide
+                slides[index].classList.add('active');
+                
+                // Update indicators
+                indicators.forEach((indicator, i) => {
+                    if (i === index) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                
+                // Update buttons
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+                
+                // Update progress
+                updateProgress();
+                
+                currentSlide = index;
+            }
+            
+            // Next slide
+            nextBtn.addEventListener('click', function() {
+                playSound(clickSound);
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+            
+            // Previous slide
+            prevBtn.addEventListener('click', function() {
+                playSound(clickSound);
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+            
+            // Indicator click
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    playSound(clickSound);
+                    const slideIndex = parseInt(this.getAttribute('data-slide')) - 1;
+                    showSlide(slideIndex);
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    if (currentSlide < totalSlides - 1) {
+                        showSlide(currentSlide + 1);
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    if (currentSlide > 0) {
+                        showSlide(currentSlide - 1);
+                    }
+                }
+            });
+            
+            // Initialize
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
